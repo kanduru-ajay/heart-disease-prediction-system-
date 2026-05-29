@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: heart-disease-api
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: heart-disease-db
+          property: connectionString
+    healthCheckPath: /api/health/
+
+  - type: pserv
+    name: heart-disease-db
+    plan: free
+    ipAllowList: []
+
+databases:
+  - name: heart-disease-db
+    plan: free
